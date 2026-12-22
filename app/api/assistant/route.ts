@@ -1,12 +1,13 @@
 import { parseSettings } from "@/lib/assistant-settings";
 import { aiConfigured, reply, type Message } from "@/lib/assistant-reply";
+import { parseConversation } from "@/lib/assistant-conversation";
 import { isAdmin } from "@/lib/dash-auth";
 import { isSiteRequest, noStore, readJson } from "@/lib/site-request";
 import { allowRequest, getSettings } from "@/lib/site-storage";
 
 export async function POST(request: Request) {
   if (!isSiteRequest(request)) return new Response(null, { status: 403 });
-  let input: { lang?: unknown; messages?: unknown; preview?: unknown };
+  let input: { lang?: unknown; messages?: unknown; preview?: unknown; conversation?: unknown };
   let messages: Message[];
   try {
     const data = await readJson(request, 98304);
@@ -32,8 +33,11 @@ export async function POST(request: Request) {
     } else {
       settings = await getSettings();
     }
-    const useAI = aiConfigured() && await allowRequest("assistant-ai", 120, 3600);
-    return Response.json(await reply(settings, input.lang as "ar" | "en", messages, useAI), { headers: noStore });
+    const useAI = aiConfigured() && await allowRequest("assistant-ai", 120, 3600).catch(() => false);
+    const answer = await reply(settings, input.lang as "ar" | "en", messages, useAI, parseConversation(input.conversation));
+    return Response.json(preview ? answer : {
+      text: answer.text, link: answer.link, conversation: answer.conversation,
+    }, { headers: { ...noStore, "X-Q8-Assistant-Source": answer.source } });
   } catch {
     return Response.json({ error: "unavailable" }, { status: 503, headers: noStore });
   }

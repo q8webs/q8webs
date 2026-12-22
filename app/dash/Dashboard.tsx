@@ -39,7 +39,7 @@ function LocalizedFields({ value, label, maxLength, onChange, multiline = false 
   })}</div>;
 }
 
-export default function Dashboard({ settings, configured, ai }: { settings?: Settings | null; configured: boolean; ai: boolean }) {
+export default function Dashboard({ settings, configured, ai, groq }: { settings?: Settings | null; configured: boolean; ai: boolean; groq?: string }) {
   const router = useRouter();
   const [draft, setDraft] = useState(settings);
   const [language, setLanguage] = useState<Language>("ar");
@@ -85,7 +85,7 @@ export default function Dashboard({ settings, configured, ai }: { settings?: Set
         <p>لوحة التحكم</p>
         <h1><Bot size={32} /> مساعد الموقع</h1>
         <p>عدّل الخدمات والأسعار والعروض، وجرّب الرد قبل النشر.</p>
-        <span className={styles.status}>{ai ? "فهم الأسئلة بالذكاء الاصطناعي مفعّل" : "وضع التجربة · الردود المدمجة"}</span>
+        <span className={styles.status}>{groq ? <>Groq · <bdi>{groq}</bdi></> : ai ? "OpenAI · فهم الأسئلة" : "الردود المدمجة"}</span>
       </div>
       <div className={styles.layout}>
         <form className={styles.editor} onSubmit={(event) => {
@@ -134,6 +134,7 @@ export default function Dashboard({ settings, configured, ai }: { settings?: Set
             <button type="button" className={styles.secondary} onClick={() => setLanguage(language === "ar" ? "en" : "ar")}>{language === "ar" ? "English" : "عربي"}</button>
             <button type="button" className={styles.secondary} onClick={() => setPreviewVersion((value) => value + 1)}>محادثة جديدة</button>
           </div>
+          {!groq && <p>لتجربة محادثة Groq، أضف <code>GROQ_API_KEY</code> في إعدادات الاستضافة وأعد النشر. <a href="https://console.groq.com/keys" target="_blank" rel="noreferrer">صفحة مفاتيح Groq ↗</a></p>}
           <AssistantConversation key={language + previewVersion} lang={language} contact={draft} preview={draft} />
         </aside>
       </div>
