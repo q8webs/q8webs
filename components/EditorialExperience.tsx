@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { ArrowUpLeft, ArrowUpRight, Check, Code2, Layers3, Smartphone, Globe2, Plus } from "lucide-react";
 import { useLanguage } from "./LanguageContext";
+import { defaults, whatsappLink } from "@/lib/assistant-settings";
 
 const projects = [
   { name: ["أطياب نقوة", "Atyab Naqwah"], type: ["تجارة إلكترونية", "E-COMMERCE"], description: ["تجربة متجر للعطور والبخور، من استعراض المنتجات إلى إتمام الطلب. واجهة تعبّر عن هوية العلامة وتسهّل رحلة العميل.", "A fragrance and incense storefront, from product discovery to checkout. An experience shaped around the brand and its customers."], scope: ["واجهات المتجر · تجربة الشراء · الدفع الإلكتروني", "Storefront design · Shopping journey · Payments"] },
@@ -13,7 +14,7 @@ const projects = [
   { name: ["قيد", "qeed"], type: ["تطبيق ألعاب الورق", "CARD GAME APP"], description: ["قيد — qeed، تطبيق لتسجيل نتائج ألعاب الورق ومتابعة النقاط، لتكون تفاصيل اللعب واضحة وفي متناول اليد.", "qeed is a mobile app for recording card game results and keeping track of scores throughout the game."], scope: ["تطبيق موبايل · تسجيل نتائج ألعاب الورق", "Mobile app · Card game scorekeeping"] },
 ];
 
-export default function EditorialExperience() {
+export default function EditorialExperience({ whatsapp = defaults.whatsapp }: { whatsapp?: string }) {
   const { isRTL } = useLanguage();
   const [activeProject, setActiveProject] = useState(0);
   const [service, setService] = useState(0);
@@ -104,7 +105,7 @@ export default function EditorialExperience() {
       <section id="contact" className="editorial-contact">
         <div className="editorial-shell contact-grid">
           <div className="contact-copy"><p className="eyebrow light">{isRTL ? "الفصل القادم نكتبه معاك" : "LET’S WRITE THE NEXT CHAPTER"}</p><h2>{isRTL ? <>عندك فكرة؟<br /><em>خلّها تبدأ.</em></> : <>YOUR NEXT<br /><em>BIG THING.</em></>}</h2><p>{isRTL ? "قول لنا شنو في بالك. نسمع فكرتك ونرسم معاك الخطوة الأولى." : "Tell us what you have in mind. We’ll listen, explore, and find the right place to start."}</p></div>
-          <div className="contact-form"><span className="micro-label light">{isRTL ? "شنو نوع مشروعك؟" : "WHAT ARE WE CREATING?"}</span><div className="project-type-options" role="group" aria-label={isRTL ? "نوع المشروع" : "Project type"}>{services.map((item, index) => <button key={item} aria-pressed={index === service} onClick={() => setService(index)}>{item}{index === service ? <Check size={15} /> : <Plus size={15} />}</button>)}</div><a className="editorial-button contact-send" href={`https://wa.me/96555512344?text=${encodeURIComponent(message)}`} target="_blank" rel="noopener noreferrer">{isRTL ? "نبدأ المحادثة على واتساب" : "Start a conversation"}<Arrow size={18} /></a><div className="contact-direct"><a href="tel:+96555512344" dir="ltr">+965 5551 2344</a><a href="mailto:info@q8webs.com">info@q8webs.com</a></div></div>
+          <div className="contact-form"><span className="micro-label light">{isRTL ? "شنو نوع مشروعك؟" : "WHAT ARE WE CREATING?"}</span><div className="project-type-options" role="group" aria-label={isRTL ? "نوع المشروع" : "Project type"}>{services.map((item, index) => <button key={item} aria-pressed={index === service} onClick={() => setService(index)}>{item}{index === service ? <Check size={15} /> : <Plus size={15} />}</button>)}</div><a className="editorial-button contact-send" href={whatsappLink(whatsapp, message)} target="_blank" rel="noopener noreferrer">{isRTL ? "نبدأ المحادثة على واتساب" : "Start a conversation"}<Arrow size={18} /></a><div className="contact-direct"><a href={`tel:+${whatsapp}`} dir="ltr">{whatsapp === defaults.whatsapp ? "+965 5551 2344" : `+${whatsapp}`}</a><a href="mailto:info@q8webs.com">info@q8webs.com</a></div></div>
         </div>
       </section>
     </>

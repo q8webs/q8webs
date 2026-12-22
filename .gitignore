@@ -41,3 +41,4 @@ yarn-error.log*
 next-env.d.ts
 /.local-tools/
 /.design-review/
+/.q8-data/

@@ -20,7 +20,21 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
-## Learn More
+## Q8 Webs assistant and dashboard
+
+The private dashboard is at `/dash`. Run `npm run dash:setup` once to generate a password and save its scrypt hash and a session signing secret to the ignored `.env.local` file. Save the password shown once and restart the server. The dashboard has no public navigation link and is marked noindex.
+
+Use **مساعد الموقع** to edit bilingual service descriptions, starting prices in KWD, expiring offers and WhatsApp details. The preview uses the current unsaved values. **نشر التغييرات** publishes them. A blank price routes the visitor to WhatsApp for pricing. The assistant only uses configured business information for its replies.
+
+Local and single-server installs store settings in `.q8-data/assistant.json` by default. Set `Q8_SETTINGS_FILE` to a path on a persistent writable volume for a self-hosted deployment. On Vercel, set `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` for shared persistent settings and rate limits. Set the generated `Q8_DASH_PASSWORD_HASH` and `Q8_DASH_SESSION_SECRET` in the host's private environment, and set `Q8_SITE_ORIGIN` to the canonical HTTPS origin if the proxy reports a different origin to Next.js. Configure secrets outside Git.
+
+The built-in chat works without an API key. For AI-assisted intent and context recognition, set `OPENAI_API_KEY` and `OPENAI_MODEL` to an available model that supports structured outputs (see the [OpenAI structured outputs guide](https://developers.openai.com/api/docs/guides/structured-outputs)). The server sends recent chat messages for classification with `store: false`. The model does not supply prices or contact links. AI calls are capped per hour with built-in replies as fallback. Serverless production should use the shared storage above and a project spend limit.
+
+The headset avatar at `public/images/editorial/support-avatar.webp` was made with the built-in ImageGen tool using this prompt:
+
+> Square 1:1 tight portrait for a circular support chat avatar on a premium Kuwaiti web design studio website. Friendly professional Kuwaiti male customer support agent in his late twenties, neatly groomed dark hair and subtle stubble, wearing a simple charcoal shirt and a clearly visible dark over-ear headset with boom mic, warm confident expression looking directly into camera. Editorial studio portrait on deep charcoal backdrop, subtle muted brick red side lighting, warm natural skin, realistic photograph, head and shoulders centered within middle 75%, clear silhouette and face at very small icon size. No text, no graphics or frame.
+
+## Next.js resources
 
 To learn more about Next.js, take a look at the following resources:
 

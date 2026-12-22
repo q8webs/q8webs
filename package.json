@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "dash:setup": "node scripts/setup-dash.mjs"
   },
   "dependencies": {
     "framer-motion": "^12.38.0",
